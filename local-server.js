@@ -4,7 +4,7 @@ const app = express();
 app.use(express.json());
 
 // ===== ROOMS =====
-const getRooms = require('./functions/rooms/getRooms');
+const getRooms = require('./functions/getRooms');
 const createRoom = require('./functions/rooms/createRoom');
 
 app.get('/rooms', async (req, res) => {
@@ -20,7 +20,7 @@ app.post('/rooms', async (req, res) => {
 });
 
 // ===== PROFILES =====
-const getProfiles = require('./functions/profiles/getProfiles');
+const getProfiles = require('./functions/getProfiles');
 
 app.get('/profiles', async (req, res) => {
   const result = await getProfiles.handler();
@@ -28,7 +28,7 @@ app.get('/profiles', async (req, res) => {
 });
 
 // ===== BOOKINGS =====
-const getBookings = require('./functions/booking/getBookings');
+const getBookings = require('./functions/getBookings');
 
 app.get('/bookings', async (req, res) => {
   const result = await getBookings.handler();
@@ -36,7 +36,7 @@ app.get('/bookings', async (req, res) => {
 });
 
 // ===== PAYMENTS =====
-const getAllPayments = require('./functions/payments/getAllPayments');
+const getAllPayments = require('./functions/getAllPayments');
 
 app.get('/payments', async (req, res) => {
   const result = await getAllPayments.handler();
@@ -44,7 +44,7 @@ app.get('/payments', async (req, res) => {
 });
 
 // ===== GUESTS =====
-const getAllGuests = require('./functions/guests/getAllGuests');
+const getAllGuests = require('./functions/getAllGuests');
 
 app.get('/guests', async (req, res) => {
   const result = await getAllGuests.handler();
